@@ -1,0 +1,509 @@
+/* =====================================================
+   style.css — Stay Sharp: Productivity Tips (v2)
+   =====================================================
+   CODEPEN: Paste this entire file into the CSS panel.
+   The @import at the top loads Google Fonts for you —
+   no extra settings needed.
+===================================================== */
+
+
+/* ── Google Fonts ──────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+
+/* ─────────────────────────────────────────────────────
+   1. DESIGN TOKENS
+   Every colour, size, and easing lives here.
+   Tweak one variable to retheme the whole app.
+───────────────────────────────────────────────────── */
+:root {
+  /* Palette */
+  --bg:            #07070f;
+  --surface:       rgba(18, 16, 35, 0.72);
+  --surface-hover: rgba(26, 23, 48, 0.85);
+
+  /* Accents */
+  --pink:    #f857a6;
+  --violet:  #a855f7;
+  --cyan:    #22d3ee;
+  --amber:   #fbbf24;
+  --green:   #34d399;
+
+  /* Gradient used on text & button */
+  --grad: linear-gradient(90deg, var(--pink), var(--violet), var(--cyan));
+
+  /* Text */
+  --text-primary:   #f0eeff;
+  --text-secondary: #8b82b8;
+
+  /* Spacing & shape */
+  --radius-card: 1.5rem;
+  --radius-btn:  999px;
+
+  /* Shadows */
+  --shadow-card: 0 32px 80px rgba(0, 0, 0, 0.65);
+  --shadow-btn:  0 8px 30px rgba(168, 85, 247, 0.45);
+
+  /* Timings */
+  --t-fast:   0.18s;
+  --t-normal: 0.32s;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* ─────────────────────────────────────────────────────
+   2. RESET
+───────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* ─────────────────────────────────────────────────────
+   3. BASE
+───────────────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+
+  background: var(--bg);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+
+/* ─────────────────────────────────────────────────────
+   4. AURORA BACKGROUND
+   Four large blobs of colour drift slowly around the
+   screen. Each has its own animation delay and radius
+   so the overlap pattern never exactly repeats.
+   filter:blur() softens them into a paint-like haze.
+───────────────────────────────────────────────────── */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  animation: drift linear infinite;
+}
+
+.blob-1 {
+  width: 620px; height: 620px;
+  background: radial-gradient(circle, #7c3aed, transparent 70%);
+  top: -15%; left: -10%;
+  animation-duration: 22s;
+  animation-delay: 0s;
+}
+
+.blob-2 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, #ec4899, transparent 70%);
+  bottom: -20%; right: -10%;
+  animation-duration: 18s;
+  animation-delay: -6s;
+}
+
+.blob-3 {
+  width: 440px; height: 440px;
+  background: radial-gradient(circle, #0891b2, transparent 70%);
+  top: 40%; left: 55%;
+  animation-duration: 26s;
+  animation-delay: -12s;
+}
+
+.blob-4 {
+  width: 360px; height: 360px;
+  background: radial-gradient(circle, #059669, transparent 70%);
+  top: 10%; right: 20%;
+  animation-duration: 30s;
+  animation-delay: -4s;
+}
+
+/* Each blob traces a small irregular path using translate */
+@keyframes drift {
+  0%   { transform: translate(0px,   0px)   scale(1);    }
+  25%  { transform: translate(40px, -30px)  scale(1.06); }
+  50%  { transform: translate(-25px, 50px)  scale(0.94); }
+  75%  { transform: translate(50px,  30px)  scale(1.04); }
+  100% { transform: translate(0px,   0px)   scale(1);    }
+}
+
+
+/* ─────────────────────────────────────────────────────
+   5. NOISE OVERLAY
+   A tiny base64 SVG noise tile layered on top of the
+   aurora gives the bg a subtle analogue texture.
+───────────────────────────────────────────────────── */
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+
+/* ─────────────────────────────────────────────────────
+   6. LAYOUT WRAPPER
+   Everything sits above the aurora (z-index: 2).
+   min() keeps the card a readable width on large
+   screens but full-width on small ones.
+───────────────────────────────────────────────────── */
+.wrapper {
+  position: relative;
+  z-index: 2;
+  width: min(580px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  text-align: center;
+}
+
+
+/* ─────────────────────────────────────────────────────
+   7. APP HEADER
+───────────────────────────────────────────────────── */
+.app-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Logo ring: glowing bordered circle with rotating gradient border */
+.logo-ring {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid transparent;
+  /* Gradient border via background-clip trick */
+  background-image:
+    linear-gradient(var(--bg), var(--bg)),
+    conic-gradient(from 0deg, var(--pink), var(--violet), var(--cyan), var(--pink));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  animation: spin-border 6s linear infinite;
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.35);
+}
+
+@keyframes spin-border {
+  to { filter: hue-rotate(360deg); }
+}
+
+.logo-emoji {
+  font-size: 2rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.8));
+}
+
+/* Heading: gradient text using background-clip */
+h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.2rem, 6vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+
+  /* Gradient text technique */
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* "Sharp" italic is inherently handled by Playfair Display italic */
+h1 em {
+  font-style: italic;
+  /* Re-apply gradient since em resets -webkit-text-fill */
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+}
+
+
+/* ─────────────────────────────────────────────────────
+   8. TIP CARD
+   Glassmorphism: semi-transparent dark background +
+   backdrop-filter blur creates the frosted-glass look.
+   The shimmer line is an animated ::after pseudo.
+───────────────────────────────────────────────────── */
+.card {
+  width: 100%;
+  position: relative;
+  background: var(--surface);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 2.5rem 2.25rem 2rem;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  text-align: left;
+
+  /* Animated when JS swaps content */
+  transition:
+    opacity     var(--t-normal) var(--ease-out),
+    transform   var(--t-normal) var(--ease-out);
+}
+
+/* Animated gradient shimmer line at the top of the card */
+.card-shimmer {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--grad);
+  background-size: 200% 100%;
+  animation: shimmer-slide 3s linear infinite;
+}
+
+@keyframes shimmer-slide {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* Class toggled by JS to animate old tip out */
+.card.fade-out {
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+}
+
+/* ── Card top row: badge + counter ── */
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+/* Category badge */
+.badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  background: rgba(168, 85, 247, 0.12);
+  color: #c084fc;
+  white-space: nowrap;
+}
+
+/* Tip number */
+.tip-count {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Large decorative quote mark — positioned behind the text */
+.quote-mark {
+  position: absolute;
+  top: 3.5rem;
+  left: 1.5rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 9rem;
+  line-height: 1;
+  color: rgba(168, 85, 247, 0.07);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Tip body text */
+.tip-text {
+  font-size: clamp(1.05rem, 2.4vw, 1.18rem);
+  font-weight: 400;
+  line-height: 1.85;
+  color: var(--text-primary);
+  border: none;
+  position: relative; /* sits above .quote-mark */
+  min-height: 6rem;   /* prevents card height jumps */
+  margin-bottom: 2rem;
+}
+
+/* ── Progress dots ── */
+.progress-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  justify-content: flex-start;
+}
+
+/* Each dot is built by JavaScript */
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: background var(--t-fast) ease, transform var(--t-fast) ease;
+  cursor: pointer;
+}
+
+/* Active dot (the currently shown tip) */
+.dot.active {
+  background: var(--violet);
+  border-color: var(--violet);
+  transform: scale(1.35);
+  box-shadow: 0 0 8px rgba(168, 85, 247, 0.7);
+}
+
+/* Seen dot (tips already visited) */
+.dot.seen {
+  background: rgba(168, 85, 247, 0.35);
+  border-color: rgba(168, 85, 247, 0.4);
+}
+
+
+/* ─────────────────────────────────────────────────────
+   9. BUTTON
+   The button has a full-width gradient background
+   that's 300% wide; on hover the background-position
+   shifts to create a smooth colour-flow effect.
+   The ::before acts as an inset glow layer.
+───────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  border-radius: var(--radius-btn);
+  padding: 0.9rem 2.4rem;
+
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.02em;
+
+  /* Wide gradient so position-shift looks smooth */
+  background: linear-gradient(90deg, #f857a6, #a855f7, #22d3ee, #a855f7, #f857a6);
+  background-size: 300% 100%;
+  background-position: 0% 50%;
+
+  box-shadow: var(--shadow-btn);
+  position: relative;
+  overflow: hidden;
+
+  transition:
+    background-position 0.5s var(--ease-out),
+    transform           var(--t-fast) ease,
+    box-shadow          var(--t-fast) ease;
+}
+
+/* Inset white highlight — adds a glassy top edge */
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 50%;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.15), transparent);
+  border-radius: var(--radius-btn) var(--radius-btn) 0 0;
+  pointer-events: none;
+}
+
+.btn:hover {
+  background-position: 100% 50%;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 40px rgba(168, 85, 247, 0.55);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.4);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Arrow SVG icon inside the button */
+.btn-icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+  transition: transform var(--t-fast) ease;
+}
+
+.btn:hover .btn-icon svg {
+  transform: translateX(5px);
+}
+
+
+/* ─────────────────────────────────────────────────────
+   10. KEYBOARD HINT + KBD STYLE
+───────────────────────────────────────────────────── */
+.kbd-hint {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.03em;
+}
+
+kbd {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  font-size: 0.72rem;
+  font-family: 'Space Grotesk', monospace;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+}
+
+
+/* ─────────────────────────────────────────────────────
+   11. MOBILE ADJUSTMENTS
+───────────────────────────────────────────────────── */
+@media (max-width: 420px) {
+  .card    { padding: 2rem 1.5rem 1.75rem; }
+  .btn     { padding: 0.85rem 2rem; font-size: 0.95rem; }
+  .dot     { width: 6px; height: 6px; }
+}
+
+
+/* ─────────────────────────────────────────────────────
+   12. REDUCED MOTION
+   Honour the OS accessibility setting.
+───────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .blob, .logo-ring, .card-shimmer { animation: none; }
+  .card, .btn, .btn-icon svg, .dot { transition: none; }
+}

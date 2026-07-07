@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Stay Sharp: Productivity Tips</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    
+ <div class="aurora" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+  </div>
+ 
+  <!-- Noise texture overlay for depth -->
+  <div class="noise" aria-hidden="true"></div>
+ 
+  <main class="wrapper">
+ 
+    <!-- ── Header ───────────────────────────── -->
+    <header class="app-header">
+      <div class="logo-ring" aria-hidden="true">
+        <span class="logo-emoji">⚡</span>
+      </div>
+      <h1>Stay <em>Sharp</em></h1>
+      <p class="subtitle">One powerful idea, one click away</p>
+    </header>
+ 
+    <!-- ── Tip Card ─────────────────────────── -->
+    <article class="card" id="card">
+ 
+      <!-- Shimmer line across the top of the card -->
+      <div class="card-shimmer" aria-hidden="true"></div>
+ 
+      <!-- Category badge + tip counter -->
+      <div class="card-top">
+        <span class="badge" id="badge">🎯 Focus</span>
+        <span class="tip-count" id="tipCount">01 / 12</span>
+      </div>
+ 
+      <!-- Large decorative quote mark -->
+      <div class="quote-mark" aria-hidden="true">"</div>
+ 
+      <!-- The tip text — populated by JavaScript -->
+      <blockquote class="tip-text" id="tipText">
+        Loading your first tip…
+      </blockquote>
+ 
+      <!-- Progress dots — built by JavaScript -->
+      <div class="progress-dots" id="progressDots" role="tablist" aria-label="Tip progress"></div>
+ 
+    </article>
+ 
+    <!-- ── Button ───────────────────────────── -->
+    <button class="btn" id="nextBtn" aria-label="Show next productivity tip">
+      <span class="btn-text">Next Tip</span>
+      <span class="btn-icon" aria-hidden="true">
+        <!-- Arrow SVG -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </span>
+    </button>
+ 
+    <!-- Keyboard hint -->
+    <p class="kbd-hint">Press <kbd>Space</kbd> for a new tip</p>
+ 
+  </main>
+    <script src="./script.js"></script>
+  </body>
+</html>
